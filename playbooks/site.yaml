@@ -1,0 +1,7 @@
+---
+- name: Install Nginx using Role
+  hosts: web
+  become: yes
+
+  roles:
+    - nginx

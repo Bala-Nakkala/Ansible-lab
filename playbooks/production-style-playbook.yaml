@@ -1,0 +1,43 @@
+---
+- name: Deploy Nginx Application
+  hosts: web
+  become: yes
+
+  vars:
+    package_name: nginx
+    service_name: nginx
+    app_user: ubuntu
+    app_group: ubuntu
+    app_dir: /opt/demo
+    html_file: index.html
+    app_port: 80
+    owner_permission: "0755"
+
+  tasks:
+
+    - name: Install package
+      apt:
+        name: "{{ package_name }}"
+        state: present
+        update_cache: yes
+
+    - name: Create application directory
+      file:
+        path: "{{ app_dir }}"
+        state: directory
+        owner: "{{ app_user }}"
+        group: "{{ app_group }}"
+        mode: "{{ owner_permission }}"
+
+    - name: Copy HTML file
+      copy:
+        src: files/{{ html_file }}
+        dest: "{{ app_dir }}/{{ html_file }}"
+        owner: "{{ app_user }}"
+        group: "{{ app_group }}"
+
+    - name: Start and Enable Service
+      service:
+        name: "{{ service_name }}"
+        state: started
+        enabled: yes

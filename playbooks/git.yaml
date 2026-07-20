@@ -1,0 +1,7 @@
+---
+- name: Install Git using Role
+  hosts: web
+  become: yes
+
+  roles:
+    - git

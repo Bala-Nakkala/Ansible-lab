@@ -1,0 +1,14 @@
+---
+- name: Install Git
+  apt:
+    name: git
+    state: present
+    update_cache: yes
+
+- name: Verify Git Version
+  command: git --version
+  register: git_output
+
+- name: Display Git Version
+  debug:
+    var: git_output.stdout

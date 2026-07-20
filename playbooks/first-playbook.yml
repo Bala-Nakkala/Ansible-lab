@@ -1,0 +1,15 @@
+---
+- name: My First Ansible Playbook
+  hosts: web
+  become: yes
+
+  tasks:
+    - name: Create demo directory
+      file:
+        path: /opt/demo
+        state: directory
+
+    - name: Create app.log file
+      file:
+        path: /opt/demo/app.log
+        state: file

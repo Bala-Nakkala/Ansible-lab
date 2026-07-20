@@ -1,0 +1,10 @@
+---
+- name: Configure Web Servers
+  hosts: web
+  become: yes
+
+  roles:
+    - common
+    - git
+    - docker
+    - nginx
